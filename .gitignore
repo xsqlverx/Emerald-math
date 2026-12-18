@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+.hallmark/
+google/
+setup.html
+.git-review-emerald/

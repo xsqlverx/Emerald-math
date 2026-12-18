@@ -1,70 +1,108 @@
-import React from 'react';
-import { Phone, CalendarCheck, Compass, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
+import { useMotionPreference } from './Motion';
 
 interface NavbarProps {
   onBookClick: () => void;
   phoneNumber?: string;
-  email?: string;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
-  onBookClick,
-  phoneNumber = '+1 (587) 664 3477',
-  email = 'joseph737.math@gmail.com',
-}) => {
-  const cleanDigits = phoneNumber.replace(/[^0-9]/g, '');
-  const telHref = cleanDigits.startsWith('1') ? `tel:+${cleanDigits}` : `tel:+1${cleanDigits}`;
+const destinations = [
+  { id: 'tutor-bio-section', label: 'The tutor' },
+  { id: 'curriculum-section', label: 'Curriculum' },
+  { id: 'formats-section', label: 'Formats' },
+  { id: 'studio-section', label: 'The studio' },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({ onBookClick, phoneNumber = '(587) 664-3477' }) => {
+  const cleanPhone = phoneNumber.replace(/[^0-9]/g, '');
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const scrolledRef = useRef(false);
+  const reduced = useMotionPreference();
+  const { scrollY, scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollY, 'change', value => {
+    const next = value > 16;
+    if (next !== scrolledRef.current) { scrolledRef.current = next; setScrolled(next); }
+  });
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting);
+      if (visible.length) setActive(visible[visible.length - 1].target.id);
+    }, { rootMargin: '-18% 0px -55% 0px', threshold: 0 });
+    document.querySelectorAll('main > section').forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => menuRef.current?.querySelector('a')?.focus());
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); setOpen(false); toggleRef.current?.focus(); }
+    };
+    const outside = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const desktop = matchMedia('(min-width: 66.01rem)');
+    const resize = () => { if (desktop.matches) setOpen(false); };
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', outside);
+    desktop.addEventListener('change', resize);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', outside);
+      desktop.removeEventListener('change', resize);
+    };
+  }, [open]);
 
   return (
-    <header
-      id="main-navbar"
-      className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md transition-all"
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Title with Bento math badge */}
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#48b76f] text-white font-bold text-lg shadow-xs">
-            <span className="leading-none">E</span>
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-lg tracking-tight text-slate-900">
-                Emerald Math
-              </span>
-              <span className="hidden items-center rounded-md bg-[#48b76f]/10 border border-[#48b76f]/25 px-2 py-0.5 text-[11px] font-bold text-[#26663f] sm:inline-flex uppercase tracking-wider">
-                Grades 5–12
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Action Items */}
-        <div className="flex items-center gap-4 sm:gap-6">
-          {/* Direct Phone Link */}
-          <a
-            id="nav-phone-link"
-            href={telHref}
-            className="flex items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-[#3ca361]"
-            aria-label={`Call directly at ${phoneNumber}`}
-          >
-            <Phone className="h-4 w-4 text-[#48b76f]" />
-            <span className="tracking-tight">
-              {phoneNumber}
-            </span>
+    <header ref={headerRef} id="main-navbar" className={`masthead${scrolled ? ' is-scrolled' : ''}${open ? ' is-menu-open' : ''}`}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="container masthead__inner">
+        <a className="wordmark" href="#hero-section" aria-label="Emerald Math home" onClick={() => setOpen(false)}>
+          <span className="wordmark__symbol" aria-hidden="true">∑</span>Emerald Math
+        </a>
+        <p className="masthead__dateline">Grades 5 to 12 in Courtice and online.</p>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {destinations.map(item => (
+            <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}>
+              {item.label}
+              {active === item.id && <motion.span className="nav-active-line" layoutId="desktop-navigation" initial={false} transition={{ duration: reduced ? 0 : .3, ease: [.16, 1, .3, 1] }} />}
+            </a>
+          ))}
+        </nav>
+        <div className="masthead__actions">
+          <a id="nav-phone-link" className="call-link" href={`tel:1${cleanPhone}`} aria-label={`Call Joseph at ${phoneNumber}`}>
+            <span className="call-long">Call Joseph</span><span className="call-short">Call</span>
           </a>
-
-          {/* Book Assessment CTA */}
-          <button
-            id="nav-book-assessment-btn"
-            onClick={onBookClick}
-            type="button"
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#48b76f] px-5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-[#3ca361] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#48b76f]"
-          >
-            <CalendarCheck className="h-4 w-4" />
-            <span className="whitespace-nowrap">Book Assessment</span>
+          <button id="nav-book-assessment-btn" type="button" className="btn btn--primary" onClick={() => { setOpen(false); onBookClick(); }}>
+            <span className="nav-book__long">Book assessment</span><span className="nav-book__short">Book</span>
+          </button>
+          <button ref={toggleRef} className="nav-menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(value => !value)}>
+            <span /><span />
           </button>
         </div>
       </div>
+      <motion.div className="reading-progress" aria-hidden="true" style={{ scaleX: scrollYProgress }} />
+      <AnimatePresence>
+        {open && <motion.nav id="mobile-navigation" ref={menuRef} className="mobile-nav" aria-label="Mobile navigation"
+          initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : -8 }}
+          transition={{ duration: reduced ? 0 : .24, ease: [.16, 1, .3, 1] }}>
+          <div className="container mobile-nav__inner">
+            {destinations.map((item, index) => <motion.a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}
+              initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .38, delay: reduced ? 0 : index * .045, ease: [.16, 1, .3, 1] }}
+              onClick={() => setOpen(false)}><span>{item.label}</span><span className="mobile-nav__index" aria-hidden="true">0{index + 1}</span></motion.a>)}
+            <a className="mobile-nav__phone" href={`tel:1${cleanPhone}`}>Call {phoneNumber}</a>
+          </div>
+        </motion.nav>}
+      </AnimatePresence>
     </header>
   );
 };

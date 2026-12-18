@@ -1,15 +1,7 @@
-import React from 'react';
-import {
-  CalendarCheck,
-  PhoneCall,
-  CheckCircle2,
-  ShieldCheck,
-  BookOpen,
-  MapPin,
-  Clock,
-  Sparkles,
-  Award,
-} from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useInView } from 'motion/react';
+import { RotateCcw } from 'lucide-react';
+import { useLessonEntrance, useMotionPreference, useTiltSurface } from './Motion';
 
 interface HeroProps {
   onBookClick: () => void;
@@ -18,123 +10,144 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({
   onBookClick,
-  phoneNumber = '+1 (587) 664 3477',
+  phoneNumber = '(587) 664-3477',
 }) => {
-  const cleanDigits = phoneNumber.replace(/[^0-9]/g, '');
-  const telHref = cleanDigits.startsWith('1') ? `tel:+${cleanDigits}` : `tel:+1${cleanDigits}`;
+  const cleanPhone = phoneNumber.replace(/[^0-9]/g, '');
+  const scope = useLessonEntrance();
+  const sheetRef = useTiltSurface<HTMLDivElement>();
+  const lessonRef = useRef<HTMLDivElement>(null);
+  const lessonVisible = useInView(lessonRef, { once: true, amount: .7 });
+  const reducedMotion = useMotionPreference();
+  const [lessonRun, setLessonRun] = useState(0);
+  useEffect(() => { if (lessonVisible) setLessonRun(run => run || 1); }, [lessonVisible]);
 
   return (
-    <section id="hero-section" className="relative">
-      <div className="relative rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10 overflow-hidden shadow-xs">
-        {/* Bento Decorative Ambient Radial Circle */}
-        <div
-          className="pointer-events-none absolute top-0 right-0 h-64 w-64 -mr-16 -mt-16 rounded-full bg-[#48b76f]/10 opacity-60"
-          aria-hidden="true"
-        />
+    <section id="hero-section" className="hero" ref={scope}>
+      <div className="container hero__grid">
+        <div className="hero__copy">
+          <h1 data-entrance>Math is a sequence.<br />Gaps compound.</h1>
 
-        <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Main Hero Bento Content */}
-          <div className="lg:col-span-7">
-            {/* Bento Trust Pills */}
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#48b76f]/15 text-[#26663f] text-xs font-bold rounded-full uppercase tracking-wider">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Ontario Curriculum Aligned
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-full uppercase tracking-wider">
-                <Award className="h-3.5 w-3.5 text-[#48b76f]" />
-                1-on-1 Focus
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-full uppercase tracking-wider">
-                <MapPin className="h-3.5 w-3.5 text-[#48b76f]" />
-                In-Person & Online
-              </span>
-            </div>
+          <p className="lead hero__lead" data-entrance>
+            One-to-one Ontario coaching for Grades 5 to 12, in Courtice or online.
+          </p>
 
-            {/* Exact Headline Required */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-4 tracking-tight">
-              Grades 5–12 Math Tutoring in{' '}
-              <span className="text-[#3ca361]">Courtice & Online</span>
-            </h1>
+          <div className="hero__actions" data-entrance>
+            <button
+              id="hero-book-assessment-btn"
+              type="button"
+              className="btn btn--primary"
+              onClick={onBookClick}
+            >
+              Book the free assessment
+            </button>
 
-            {/* Exact Subheadline Required */}
-            <p className="text-base sm:text-lg text-slate-600 max-w-xl mb-6 leading-relaxed">
-              Custom 1-on-1 coaching aligned with the Ontario curriculum to eliminate math anxiety.
-            </p>
-
-            {/* Dual CTAs in Bento Style */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              <button
-                id="hero-book-assessment-btn"
-                type="button"
-                onClick={onBookClick}
-                className="inline-flex items-center justify-center gap-2 bg-[#48b76f] text-white px-7 py-3 rounded-xl font-bold text-base shadow-lg shadow-[#48b76f]/25 transition-all hover:bg-[#3ca361] active:scale-[0.98]"
-              >
-                <CalendarCheck className="h-5 w-5" />
-                <span>Book Free Assessment</span>
-              </button>
-
-              <a
-                id="hero-call-now-btn"
-                href={telHref}
-                className="inline-flex items-center justify-center gap-2 bg-white border-2 border-slate-200 text-slate-700 px-7 py-3 rounded-xl font-bold text-base transition-all hover:border-[#48b76f] hover:text-[#3ca361] active:scale-[0.98]"
-              >
-                <PhoneCall className="h-5 w-5 text-[#48b76f]" />
-                <span>Call Now: {phoneNumber}</span>
-              </a>
-            </div>
-
-            <div className="mt-6 flex items-center gap-2 text-xs font-medium text-slate-500">
-              <span className="h-2 w-2 rounded-full bg-[#48b76f] animate-pulse" />
-              <span>Courtice & Durham Region • Taking New Students for 2026 Term</span>
-            </div>
+            <a
+              id="hero-call-now-btn"
+              className="btn btn--secondary"
+              href={`tel:1${cleanPhone}`}
+            >
+              Call {phoneNumber}
+            </a>
           </div>
 
-          {/* Right Snapshot Bento Mini-Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-2xs">
-              <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#48b76f] text-white font-bold text-xs">
-                    20m
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">Diagnostic Assessment Call</h3>
-                    <p className="text-[11px] text-slate-500">Zero obligation • 1-on-1 with Joseph</p>
-                  </div>
-                </div>
-                <span className="rounded-full bg-[#48b76f]/15 px-2 py-0.5 text-[11px] font-bold text-[#26663f] uppercase tracking-wider">
-                  $0 Fee
-                </span>
-              </div>
+          <p className="hero__availability">Courtice, Ontario. Joseph is taking new students for the 2026 term.</p>
 
-              <div className="space-y-2.5 text-xs text-slate-700">
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#48b76f] shrink-0 mt-0.5" />
-                  <span><strong>Identify Gaps:</strong> Pinpoint exact Grade 5–12 curriculum bottlenecks.</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#48b76f] shrink-0 mt-0.5" />
-                  <span><strong>Custom Roadmap:</strong> Aligned with school syllabus & unit tests.</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#48b76f] shrink-0 mt-0.5" />
-                  <span><strong>Anxiety Plan:</strong> Actionable strategies for calm exam performance.</span>
-                </div>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-600">
-                <span className="flex items-center gap-1 font-semibold">
-                  <MapPin className="h-3.5 w-3.5 text-[#48b76f]" />
-                  4 Granary Lane, Courtice
-                </span>
-                <span className="text-[#26663f] font-bold">
-                  In-Person or Online
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
+
+        <div className="hero__sheet" data-entrance>
+          <div className="sheet depth-surface" ref={sheetRef} aria-label="Sample diagnostic sheet">
+            <div className="sheet__top">
+              <p className="sheet__title">Diagnostic sheet</p>
+              <div className="sheet__controls">
+                <span className="sheet__sample">Sample</span>
+                <button type="button" className="lesson-replay" aria-label="Replay the worked fraction example" disabled={Boolean(reducedMotion)} onClick={() => setLessonRun(run => run + 1)}>
+                  <RotateCcw size={14} aria-hidden="true" /><span>Replay</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="lesson" ref={lessonRef} data-playing={lessonRun > 0} data-run={lessonRun} role="img" aria-label="Worked fraction example: one half plus one third equals three sixths plus two sixths, which equals five sixths.">
+              <div key={`equation-${lessonRun}`} className="lesson__equation" aria-hidden="true">
+                <span className="lesson__fraction-pair">
+                  <span className="fraction lesson__original"><span>1</span><span>2</span></span>
+                  <span className="fraction lesson__converted"><span>3</span><span>6</span></span>
+                </span>
+                <span className="lesson__operator">+</span>
+                <span className="lesson__fraction-pair">
+                  <span className="fraction lesson__original"><span>1</span><span>3</span></span>
+                  <span className="fraction lesson__converted"><span>2</span><span>6</span></span>
+                </span>
+                <span className="lesson__operator">=</span>
+                <span className="fraction lesson__answer"><span>5</span><span>6</span></span>
+              </div>
+              <div key={`working-${lessonRun}`} className="lesson__working" aria-hidden="true">
+                <span>3/6 + 2/6</span>
+                <span className="lesson__rule" />
+                <span>Common denominators</span>
+              </div>
+            </div>
+
+            <dl className="sheet__meta">
+              <div>
+                <dt>Student</dt>
+                <dd>Grade 9, MTH1W</dd>
+              </div>
+              <div>
+                <dt>Assessed by</dt>
+                <dd>Joseph Mathew</dd>
+              </div>
+              <div>
+                <dt>Date</dt>
+                <dd>October 2026</dd>
+              </div>
+            </dl>
+
+            <div className="sheet__section">
+              <p className="sheet__label">A. Prerequisite check</p>
+              <ul className="sheet__rows">
+                <li>
+                  <span>Fraction operations</span>
+                  <span className="sheet__status sheet__status--gap">gap</span>
+                </li>
+                <li>
+                  <span>Solving linear equations</span>
+                  <span className="sheet__status">secure</span>
+                </li>
+                <li>
+                  <span>Graphing relations</span>
+                  <span className="sheet__status">shaky</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="sheet__section">
+              <p className="sheet__label">B. Plan for the term</p>
+              <ul className="sheet__plan">
+                <li>
+                  <span>Weeks 1 to 2</span>
+                  <span>Rebuild fractions and common denominators.</span>
+                </li>
+                <li>
+                  <span>Weeks 3 to 4</span>
+                  <span>Linear relations, then the school unit test.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="sheet__foot">
+              <span>Next step</span>
+              <span className="sheet__next">A 20-minute call with Joseph.</span>
+            </div>
+          </div>
+
+          <p className="sheet__caption" data-entrance>
+            A sample sheet from a first conversation. Not a real student.
+          </p>
+        </div>
+      </div>
+      <div className="container hero__foot" data-entrance>
+        <p className="hero__dateline">Courtice, Ontario. Joseph is taking new students for the 2026 term.</p>
+        <p>Ontario curriculum, one to one.</p>
       </div>
     </section>
   );
