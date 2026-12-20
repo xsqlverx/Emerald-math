@@ -19,8 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ onBookClick }) => {
         <div className="footer-mast__brand">
           <p className="footer-mast__wordmark">Emerald Math</p>
           <p className="footer-mast__line">
-            One-to-one math coaching in Courtice, Ontario, and online across Durham
-            Region.
+            Math tutoring in Courtice, Ontario, and online for families in Courtice and Calgary.
           </p>
         </div>
 
@@ -41,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onBookClick }) => {
       </div>
 
       <div className="container footer-colophon">
-        <p>Grades 5 to 12. Courtice, Ontario.</p>
+        <p>Grades 1–10 · Courtice & Calgary.</p>
         <p>© {new Date().getFullYear()} Emerald Math.</p>
       </div>
     </footer>

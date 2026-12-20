@@ -22,9 +22,9 @@ const panels = [
     title: 'At the Courtice studio.',
     note: 'For students who think better with pen on paper.',
     facts: [
-      ['Setting', '4 Granary Lane, Courtice.'],
-      ['Bring', 'Recent quizzes and the report card.'],
-      ['After', 'A two-minute debrief at pickup.'],
+      ['Setting', 'Courtice, Ontario.'],
+      ['Directions', 'Joseph shares the address by phone after confirming your time.'],
+      ['Groups', 'For five or more students, ask about lessons at a family’s home.'],
     ],
     action: 'Choose in person',
     mode: 'in-person' as DeliveryMode,
@@ -35,7 +35,7 @@ const panels = [
     title: 'On a shared whiteboard.',
     note: 'For families who need the session to come to them.',
     facts: [
-      ['Setting', 'A shared whiteboard, anywhere in Durham.'],
+      ['Setting', 'Online in Courtice and Calgary.'],
       ['Bring', 'A stylus or mouse, same notes.'],
       ['After', 'A PDF of the board, same day.'],
     ],
@@ -58,7 +58,7 @@ export const FormatsSection: React.FC<FormatsSectionProps> = ({
         <div className="formats__side">
           <h2>In the room, or online.</h2>
           <p className="lead">
-            Same tutor, same plan, two ways to meet.
+            Courtice families can choose either format. Calgary lessons are online only.
           </p>
 
           <div className="tabs" role="group" aria-label="Format view">
@@ -125,7 +125,7 @@ export const FormatsSection: React.FC<FormatsSectionProps> = ({
           </AnimatePresence>
 
           <p className="formats__statement">
-            The format is a preference. The gap is the work.
+            Joseph will confirm the format when he calls.
           </p>
         </div>
       </div>

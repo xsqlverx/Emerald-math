@@ -12,7 +12,8 @@ export const TutorBio: React.FC = () => {
     <section id="tutor-bio-section" className="section">
       <div className="container coach__grid" data-reveal>
         <div className="coach__copy">
-          <h2>One tutor. Every session.</h2>
+          <img className="coach__portrait" src="/joseph-mathew.png" width="1122" height="1402" loading="lazy" alt="Joseph Mathew, math tutor at Emerald Math" />
+          <h2>Meet Joseph.</h2>
 
           <p className="lead coach__lead">
             No franchise, no rotating staff. Joseph teaches the same student each week.
@@ -29,9 +30,9 @@ export const TutorBio: React.FC = () => {
           </div>
 
           <ul className="coach__facts">
-            <li>Ontario curriculum, Grades 5 to 12</li>
+            <li>Grades 1–10</li>
             <li>Courtice studio and online</li>
-            <li>Weekly, one to one</li>
+            <li>Individual and group lessons</li>
           </ul>
         </div>
 

@@ -2,9 +2,9 @@ import React from 'react';
 import { CountUp } from './Motion';
 
 const figures = [
-  { value: '8+', label: 'Years teaching' },
-  { value: '150+', label: 'Courtice students' },
-  { value: '+18%', label: 'Average improvement in one semester' },
+  { value: '13+', label: 'Years teaching' },
+  { value: '150+', label: 'Students taught online' },
+  { value: '20', label: 'Minutes for the required assessment' },
 ];
 
 export const RecordSection: React.FC = () => {
@@ -12,9 +12,9 @@ export const RecordSection: React.FC = () => {
     <section className="section section--band" aria-labelledby="record-heading">
       <div className="container" data-reveal>
         <div className="section__head">
-          <h2 id="record-heading">The record, as reported.</h2>
+          <h2 id="record-heading">Teaching experience.</h2>
           <p className="lead section__lead">
-            Figures supplied by Emerald Math. Ask how they were measured.
+            Joseph teaches Grades 1–10 in Courtice and online.
           </p>
         </div>
 

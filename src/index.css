@@ -516,3 +516,21 @@ h2 { font-size: var(--text-section); }
 @media (hover: none), (pointer: coarse) {
   .depth-surface, .depth-surface > :not(.sheet__top) { transform: none; }
 }
+.weekly {grid-column:1/-1; margin-top:var(--space-lg); border-block:1px solid var(--color-rule); padding-block:1.4rem}
+.weekly__head {display:flex; flex-wrap:wrap; align-items:center;justify-content:space-between;gap:1rem;font-size:var(--text-sm)}
+.weekly__days,.weekly__hours {display:grid; gap:.6rem; margin:1.5rem 0}
+.weekly__days {grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--color-rule)}
+.weekly__hours {grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+.weekly__days button,.weekly__hours button {min-height:48px;padding:12px 0;color:var(--color-ink)}
+.weekly__days button[aria-pressed=true] {box-shadow:inset 0 -3px var(--color-accent);color:var(--color-accent)}
+.weekly__hours button {border:1px solid var(--color-rule-2);font-size:var(--text-lg)}
+.weekly__hours small {display:block;font-size:var(--text-xs);margin-top:.3rem}
+.weekly__hours button:enabled:hover,.weekly .mode button[aria-pressed=true] {border-color:var(--color-accent)}
+.weekly__hours button[aria-pressed=true] {background:var(--color-accent);color:var(--color-paper)}
+.weekly button:disabled {opacity:.55;cursor:not-allowed}
+.coach__portrait {width:min(100%,22rem);aspect-ratio:4/5;object-fit:cover;margin-bottom:var(--space-lg)}
+.intake__links {display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.intake__links a {text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:600px){.weekly__days{gap:0;font-size:.82rem}.weekly__hours{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly__head .mode{width:100%}}
+.track__action {display:flex;flex-wrap:wrap;gap:.6rem}
+.track__action button {padding-inline:1rem}

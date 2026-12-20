@@ -8,16 +8,22 @@ import { FormatsSection } from './components/FormatsSection';
 import { StudioSection } from './components/StudioSection';
 import { IntakeForm } from './components/IntakeForm';
 import { Footer } from './components/Footer';
+import {City} from './schedule';
 import { DeliveryMode } from './types';
 import { useSiteMotion } from './components/Motion';
 
 export default function App() {
   useSiteMotion();
-  const [selectedGrade, setSelectedGrade] = useState<string>(
-    'Grade 9 (MTH1W De-streamed Math)'
-  );
+  const [selectedGrade, setSelectedGrade] = useState('');
+  const [city, changeCity] = useState<City>('Courtice');
+  const [slot, setSlot] = useState('');
   const [selectedMode, setSelectedMode] = useState<DeliveryMode>('in-person');
-  const phoneNumber = '(587) 664-3477';
+  const phoneNumber = '(437) 427-7040';
+
+  const setCity = (next: City) => {
+    changeCity(next);
+    if (next === 'Calgary') setSelectedMode('online');
+  };
 
   const prefersReducedMotion = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,6 +44,7 @@ export default function App() {
   };
 
   const handleSelectDeliveryMode = (mode: DeliveryMode) => {
+    if (mode === 'in-person') setCity('Courtice');
     setSelectedMode(mode);
     scrollToAssessment();
   };
@@ -52,8 +59,9 @@ export default function App() {
         <RecordSection />
         <CurriculumSection onSelectGradeTrack={handleSelectGradeTrack} />
         <FormatsSection onSelectDeliveryMode={handleSelectDeliveryMode} />
-        <StudioSection phoneNumber={phoneNumber} />
+        <StudioSection city={city} setCity={setCity} slot={slot} setSlot={setSlot} onContinue={scrollToAssessment} />
         <IntakeForm
+          city={city} setCity={setCity} slot={slot} setSlot={setSlot}
           studentGrade={selectedGrade}
           onGradeChange={setSelectedGrade}
           preferredMode={selectedMode}

@@ -11,10 +11,10 @@ const destinations = [
   { id: 'tutor-bio-section', label: 'The tutor' },
   { id: 'curriculum-section', label: 'Curriculum' },
   { id: 'formats-section', label: 'Formats' },
-  { id: 'studio-section', label: 'The studio' },
+  { id: 'studio-section', label: 'Weekly times' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onBookClick, phoneNumber = '(587) 664-3477' }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onBookClick, phoneNumber = '(437) 427-7040' }) => {
   const cleanPhone = phoneNumber.replace(/[^0-9]/g, '');
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, phoneNumber = '(587
         <a className="wordmark" href="#hero-section" aria-label="Emerald Math home" onClick={() => setOpen(false)}>
           <span className="wordmark__symbol" aria-hidden="true">∑</span>Emerald Math
         </a>
-        <p className="masthead__dateline">Grades 5 to 12 in Courtice and online.</p>
+        <p className="masthead__dateline">Grades 1–10 · Courtice & Calgary</p>
         <nav className="desktop-nav" aria-label="Main navigation">
           {destinations.map(item => (
             <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}>
@@ -79,11 +79,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, phoneNumber = '(587
           ))}
         </nav>
         <div className="masthead__actions">
-          <a id="nav-phone-link" className="call-link" href={`tel:1${cleanPhone}`} aria-label={`Call Joseph at ${phoneNumber}`}>
-            <span className="call-long">Call Joseph</span><span className="call-short">Call</span>
+          <a id="nav-phone-link" className="call-link" href={`sms:+1${cleanPhone}`} aria-label={`Text Joseph at ${phoneNumber}`}>
+            <span className="call-long">Text Joseph</span><span className="call-short">Text</span>
           </a>
           <button id="nav-book-assessment-btn" type="button" className="btn btn--primary" onClick={() => { setOpen(false); onBookClick(); }}>
-            <span className="nav-book__long">Book assessment</span><span className="nav-book__short">Book</span>
+            <span className="nav-book__long">Request a time</span><span className="nav-book__short">Request</span>
           </button>
           <button ref={toggleRef} className="nav-menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(value => !value)}>
             <span /><span />
@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, phoneNumber = '(587
             {destinations.map((item, index) => <motion.a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}
               initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .38, delay: reduced ? 0 : index * .045, ease: [.16, 1, .3, 1] }}
               onClick={() => setOpen(false)}><span>{item.label}</span><span className="mobile-nav__index" aria-hidden="true">0{index + 1}</span></motion.a>)}
-            <a className="mobile-nav__phone" href={`tel:1${cleanPhone}`}>Call {phoneNumber}</a>
+            <a className="mobile-nav__phone" href={`sms:+1${cleanPhone}`}>Text {phoneNumber}</a>
           </div>
         </motion.nav>}
       </AnimatePresence>

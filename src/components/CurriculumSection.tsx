@@ -7,46 +7,39 @@ interface CurriculumSectionProps {
 
 const tracks = [
   {
+    id: 'grades-1-4', gradeSpan: 'Grades 1 to 4', title: 'Making sense of numbers',
+    codes: 'Counting, place value, operations',
+    focus: ['Count and compare quantities', 'Build place value with groups of ten', 'Use pictures to explain addition and subtraction', 'Explore equal groups and sharing'],
+    outcome: 'Students practise explaining how they reached an answer.',
+    select: [1,2,3,4],
+  },
+  {
     id: 'grades-5-8',
     gradeSpan: 'Grades 5 to 8',
     title: 'Foundations before high school',
-    codes: 'Fractions, integers, EQAO',
+    codes: 'Fractions, integers, decimals',
     focus: [
       'Fraction, decimal, and percent operations',
       'Integer arithmetic without a calculator',
       'Word problems translated step by step',
-      'EQAO Grade 6 practice and exam habits',
+      'Grade 6 practice and exam habits',
     ],
     outcome: 'The aim is independent homework, without the nightly negotiation.',
-    select: 'Grade 7 (Pre-Algebra & Proportions)',
+    select: [5,6,7,8],
   },
   {
     id: 'grades-9-10',
     gradeSpan: 'Grades 9 and 10',
     title: 'The transition years',
-    codes: 'MTH1W, MPM2D',
+    codes: 'Algebra, graphing, factoring',
     focus: [
-      'Linear relations, rates, and coding in MTH1W',
+      'Linear relations, rates, and coding',
       'Quadratics, factoring, and analytic geometry',
       'Algebraic fluency and graphing',
-      'EQAO Grade 9 and unit test systems',
+      'Grade 9 unit test preparation',
     ],
-    outcome: 'The algebraic base for Grade 11 and 12.',
-    select: 'Grade 9 (MTH1W De-streamed Math)',
-  },
-  {
-    id: 'grades-11-12',
-    gradeSpan: 'Grades 11 and 12',
-    title: 'Senior math and university',
-    codes: 'MCR3U, MHF4U, MCV4U, MDM4U',
-    focus: [
-      'Functions, exponentials, and trigonometry',
-      'Logarithms, rational functions, identities',
-      'Derivatives, optimization, vectors',
-      'Data management and timed practice',
-    ],
-    outcome: 'Marks aimed at engineering, business, and science programs.',
-    select: 'Grade 11 (MCR3U Functions)',
+    outcome: 'Connect equations to graphs and real problems.',
+    select: [9,10],
   },
 ];
 
@@ -59,7 +52,7 @@ export const CurriculumSection: React.FC<CurriculumSectionProps> = ({
         <div className="curriculum__intro">
           <h2>The curriculum, in order.</h2>
           <p className="lead">
-            Ontario courses, Grade 5 through Grade 12.
+            Explore topics by grade, then choose your child’s grade.
           </p>
         </div>
 
@@ -100,13 +93,13 @@ function CurriculumTrack({ track, onSelectGradeTrack }: { track: typeof tracks[n
                   <p className="track__outcome">{track.outcome}</p>
 
                   <div className="track__action">
-                    <button
+                    {track.select.map(grade => <button key={grade}
                       type="button"
                       className="btn btn--secondary"
-                      onClick={() => onSelectGradeTrack(track.select)}
+                      onClick={() => onSelectGradeTrack('Grade ' + grade)}
                     >
-                      Choose {track.gradeSpan}
-                    </button>
+                      Grade {grade}
+                    </button>)}
                   </div>
                 </div>
               </div>

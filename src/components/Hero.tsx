@@ -10,7 +10,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({
   onBookClick,
-  phoneNumber = '(587) 664-3477',
+  phoneNumber = '(437) 427-7040',
 }) => {
   const cleanPhone = phoneNumber.replace(/[^0-9]/g, '');
   const scope = useLessonEntrance();
@@ -25,10 +25,10 @@ export const Hero: React.FC<HeroProps> = ({
     <section id="hero-section" className="hero" ref={scope}>
       <div className="container hero__grid">
         <div className="hero__copy">
-          <h1 data-entrance>Math is a sequence.<br />Gaps compound.</h1>
+          <h1 data-entrance>Math is a sequence<br />of intelligent steps.</h1>
 
           <p className="lead hero__lead" data-entrance>
-            One-to-one Ontario coaching for Grades 5 to 12, in Courtice or online.
+            Math tutoring for Grades 1–10. Meet Joseph in Courtice or learn online from Courtice or Calgary.
           </p>
 
           <div className="hero__actions" data-entrance>
@@ -38,19 +38,19 @@ export const Hero: React.FC<HeroProps> = ({
               className="btn btn--primary"
               onClick={onBookClick}
             >
-              Book the free assessment
+              Request a weekly time
             </button>
 
             <a
               id="hero-call-now-btn"
               className="btn btn--secondary"
-              href={`tel:1${cleanPhone}`}
+              href={`sms:+1${cleanPhone}`}
             >
-              Call {phoneNumber}
+              Text Joseph
             </a>
           </div>
 
-          <p className="hero__availability">Courtice, Ontario. Joseph is taking new students for the 2026 term.</p>
+          <p className="hero__availability">Required 20-minute assessment · 80% minimum to qualify.</p>
 
         </div>
 
@@ -97,8 +97,8 @@ export const Hero: React.FC<HeroProps> = ({
                 <dd>Joseph Mathew</dd>
               </div>
               <div>
-                <dt>Date</dt>
-                <dd>October 2026</dd>
+                <dt>Focus</dt>
+                <dd>Fractions</dd>
               </div>
             </dl>
 
@@ -136,7 +136,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             <div className="sheet__foot">
               <span>Next step</span>
-              <span className="sheet__next">A 20-minute call with Joseph.</span>
+              <span className="sheet__next">A call to confirm your time.</span>
             </div>
           </div>
 
@@ -146,8 +146,8 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
       </div>
       <div className="container hero__foot" data-entrance>
-        <p className="hero__dateline">Courtice, Ontario. Joseph is taking new students for the 2026 term.</p>
-        <p>Ontario curriculum, one to one.</p>
+        <p className="hero__dateline">Required 20-minute assessment · 80% minimum to qualify.</p>
+        <p>Courtice · Calgary</p>
       </div>
     </section>
   );

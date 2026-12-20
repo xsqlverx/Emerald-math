@@ -1,10 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
+import {City, slots, slotName} from '../schedule';
 import { DeliveryMode, IntakeFormData } from '../types';
 
 // Web3Forms public form identifier from the existing Vercel deployment.
 const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() || 'c43284ee-c550-482f-bf77-6de3cee81466';
 
 interface IntakeFormProps {
+  city: City;
+  setCity: (city: City) => void;
+  slot: string;
+  setSlot: (id: string) => void;
   studentGrade: string;
   onGradeChange: (grade: string) => void;
   onModeChange: (mode: DeliveryMode) => void;
@@ -12,23 +17,12 @@ interface IntakeFormProps {
   phoneNumber?: string;
 }
 
-const GRADE_OPTIONS = [
-  'Grade 5 (Foundations & Mental Math)',
-  'Grade 6 (Decimals, Fractions, EQAO)',
-  'Grade 7 (Pre-Algebra & Proportions)',
-  'Grade 8 (High School Transition & Integers)',
-  'Grade 9 (MTH1W De-streamed Math)',
-  'Grade 10 (MPM2D Principles of Math)',
-  'Grade 11 (MCR3U Functions)',
-  'Grade 11 (MCF3M Functions & Applications)',
-  'Grade 12 (MHF4U Advanced Functions)',
-  'Grade 12 (MCV4U Calculus & Vectors)',
-  'Grade 12 (MDM4U Data Management)',
-];
+const GRADE_OPTIONS = Array.from({length:10}, (_,i) => 'Grade ' + (i+1));
 
 export const IntakeForm: React.FC<IntakeFormProps> = ({
+  city, setCity, slot, setSlot,
   studentGrade, preferredMode, onGradeChange, onModeChange,
-  phoneNumber = '(587) 664-3477',
+  phoneNumber = '(437) 427-7040',
 }) => {
   const [contact, setContact] = useState<Omit<IntakeFormData, 'studentGrade' | 'preferredMode'>>({
     parentName: '',
@@ -97,14 +91,17 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
         signal: controller.signal,
         body: new URLSearchParams({
           access_key: accessKey,
-          subject: 'New Math Assessment Request: ' + formData.studentGrade,
+          subject: 'Weekly tutoring request — ' + formData.studentGrade,
           from_name: 'Emerald Math Intake',
           parent_name: formData.parentName.trim(),
           phone_number: formData.phoneNumber.trim(),
           ...(formData.email?.trim() ? {email: formData.email.trim()} : {}),
           student_grade: formData.studentGrade,
-          preferred_mode: formData.preferredMode === 'online' ? 'Online' : 'In person (4 Granary Lane, Courtice)',
-          free_assessment_requested: 'Yes',
+          preferred_mode: formData.preferredMode === 'online' ? 'Online' : 'In person (Courtice)',
+          location: city,
+          weekly_preference: slotName(slot,city),
+          courtice_time: slotName(slot,'Courtice'),
+          required_assessment: '20 minutes, 80% minimum acknowledged',
           notes: formData.notes?.trim() || 'None provided',
         }),
       });
@@ -123,24 +120,14 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
     <section id="assessment-intake" className="section section--ink">
       <div className="container intake__grid" data-reveal>
         <div className="intake__copy" id="contact-box">
-          <h2>Bring the report card.</h2>
-
-          <p className="lead intake__lead">
-            Leave with a plan. Twenty minutes, no charge.
-          </p>
-
-          <p className="intake__list-label">What to bring</p>
-          <ul className="intake__list">
-            <li>The latest test or quiz</li>
-            <li>The report card</li>
-            <li>The unit coming next</li>
-          </ul>
-
-          <p className="intake__phone-label">Prefer to talk?</p>
-          <a className="intake__phone" href={`tel:1${cleanPhone}`}>
-            {phoneNumber}
-          </a>
-          <p><a className="text-link" href="mailto:joseph737.math@gmail.com">joseph737.math@gmail.com</a></p>
+          <h2>Request a weekly time.</h2>
+          <p className="lead intake__lead">Joseph will call to confirm your request and share directions for in-person lessons.</p>
+          <p className="intake__list-label">Before enrolment</p>
+          <p>Every student takes a 20-minute assessment during part of a requested session. A score of 80% or higher is required to qualify for tutoring.</p>
+          <div className="intake__links">
+            <a href={`sms:+1${cleanPhone}`}>Text Joseph</a>
+            <a href={`tel:+1${cleanPhone}`}>Call {phoneNumber}</a>
+          </div>
         </div>
 
         <div className="intake__form">
@@ -228,6 +215,7 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
                   }
                 }}
               >
+                <option value="">Choose a grade</option>
                 {GRADE_OPTIONS.map((grade) => (
                   <option key={grade} value={grade}>
                     {grade}
@@ -239,11 +227,26 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
               </p>
             </div>
 
+            <div className="field">
+              <label htmlFor="city">Location</label>
+              <select id="city" disabled={sending} value={city} onChange={e=>setCity(e.target.value as City)}>
+                <option value="Courtice">Courtice, Ontario</option>
+                <option value="Calgary">Calgary, Alberta · Online only</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="slot">Weekly lesson preference · {city==='Calgary'?'Mountain':'Eastern'} time *</label>
+              <select id="slot" required disabled={sending} value={slot} onChange={e=>setSlot(e.target.value)}>
+                <option value="">Choose a weekly time</option>
+                {slots.map(s=><option key={s.id} value={s.id}>{slotName(s.id,city)}</option>)}
+              </select>
+            </div>
             <fieldset disabled={sending} className="field fieldset">
               <legend>Format</legend>
               <div className="mode">
                 <button
                   type="button"
+                  disabled={city==='Calgary'}
                   aria-pressed={formData.preferredMode === 'in-person'}
                   onClick={() =>
                     onModeChange('in-person')
@@ -280,7 +283,7 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
             </div>
 
             <label className="assessment__connection">
-              <input type="checkbox" required disabled={sending} defaultChecked /> I’m requesting a free 20-minute assessment.
+              <input type="checkbox" required disabled={sending} /> I understand that the 20-minute assessment is required and students must score at least 80% to qualify.
             </label>
             <button
               id="submit-assessment-btn"
@@ -288,10 +291,10 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
               type="submit"
               disabled={sending}
             >
-              {sending ? 'Sending request…' : status === 'error' ? 'Try again' : 'Request the assessment'}
+              {sending ? 'Sending request…' : status === 'error' ? 'Try again' : 'Send my request'}
             </button>
 
-            <p className="assessment__connection">We’ll use your details to arrange the assessment. Please leave out private student information.</p>
+            <p className="assessment__connection">Your preferred time is subject to confirmation. Please leave out private student information.</p>
             </>}
 
             {(status === 'saved' || status === 'error') && (
@@ -304,11 +307,11 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
               >
                 {status === 'saved' ? <>
                   <h3>Request received</h3>
-                  <p>Thank you. Joseph will contact you to arrange your free assessment.</p>
+                  <p>Thank you. Joseph will contact you to confirm the weekly time and assessment.</p>
                 </> : <>
                 <strong>We couldn’t confirm your request.</strong>
                 <p>Try again, <a className="text-link" href="mailto:joseph737.math@gmail.com">email Joseph</a> or call{' '}
-                  <a className="text-link" href={`tel:1${cleanPhone}`}>
+                  <a className="text-link" href={`tel:+1${cleanPhone}`}>
                     {phoneNumber}
                   </a>{' '}
                   to arrange the assessment.
