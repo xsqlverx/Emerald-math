@@ -30,7 +30,7 @@ export const TutorBio: React.FC = () => {
           </div>
 
           <ul className="coach__facts">
-            <li>Grades 1–10</li>
+            <li>Grades 3–12</li>
             <li>Courtice studio and online</li>
             <li>Individual and group lessons</li>
           </ul>

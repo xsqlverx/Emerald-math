@@ -14,7 +14,7 @@ export const RecordSection: React.FC = () => {
         <div className="section__head">
           <h2 id="record-heading">Teaching experience.</h2>
           <p className="lead section__lead">
-            Joseph teaches Grades 1–10 in Courtice and online.
+            Joseph teaches Grades 3–12 in Courtice and online.
           </p>
         </div>
 

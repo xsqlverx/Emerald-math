@@ -3,7 +3,7 @@ import {City, slots, slotName} from '../schedule';
 import { DeliveryMode, IntakeFormData } from '../types';
 
 // Web3Forms public form identifier from the existing Vercel deployment.
-const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() || 'c43284ee-c550-482f-bf77-6de3cee81466';
+const accessKey = import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY?.trim() || 'c43284ee-c550-482f-bf77-6de3cee81466';
 
 interface IntakeFormProps {
   city: City;
@@ -17,7 +17,7 @@ interface IntakeFormProps {
   phoneNumber?: string;
 }
 
-const GRADE_OPTIONS = Array.from({length:10}, (_,i) => 'Grade ' + (i+1));
+const GRADE_OPTIONS = Array.from({length:10}, (_,i) => 'Grade ' + (i+3));
 
 export const IntakeForm: React.FC<IntakeFormProps> = ({
   city, setCity, slot, setSlot,
@@ -32,6 +32,8 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle'|'sending'|'saved'|'error'>('idle');
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const sending = status === 'sending';
 
   const statusRef = useRef<HTMLDivElement>(null);
@@ -131,7 +133,7 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
         </div>
 
         <div className="intake__form">
-          <form id="math-assessment-form" className="assessment" aria-busy={sending} onSubmit={handleSubmit}>
+          <form method="post" id="math-assessment-form" className="assessment" aria-busy={sending} onSubmit={handleSubmit}>
             {status !== 'saved' && <>
             <div className="field">
               <label htmlFor="parentName">
@@ -289,7 +291,7 @@ export const IntakeForm: React.FC<IntakeFormProps> = ({
               id="submit-assessment-btn"
               className="btn btn--primary assessment__submit"
               type="submit"
-              disabled={sending}
+              disabled={!ready || sending}
             >
               {sending ? 'Sending request…' : status === 'error' ? 'Try again' : 'Send my request'}
             </button>

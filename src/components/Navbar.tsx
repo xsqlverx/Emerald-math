@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick, phoneNumber = '(437
         <a className="wordmark" href="#hero-section" aria-label="Emerald Math home" onClick={() => setOpen(false)}>
           <span className="wordmark__symbol" aria-hidden="true">∑</span>Emerald Math
         </a>
-        <p className="masthead__dateline">Grades 1–10 · Courtice & Calgary</p>
+        <p className="masthead__dateline">Grades 3–12 · Courtice & Calgary</p>
         <nav className="desktop-nav" aria-label="Main navigation">
           {destinations.map(item => (
             <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}>

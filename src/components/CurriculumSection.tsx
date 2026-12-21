@@ -7,11 +7,11 @@ interface CurriculumSectionProps {
 
 const tracks = [
   {
-    id: 'grades-1-4', gradeSpan: 'Grades 1 to 4', title: 'Making sense of numbers',
-    codes: 'Counting, place value, operations',
-    focus: ['Count and compare quantities', 'Build place value with groups of ten', 'Use pictures to explain addition and subtraction', 'Explore equal groups and sharing'],
+    id: 'grades-3-4', gradeSpan: 'Grades 3 and 4', title: 'Making sense of numbers',
+    codes: 'Place value, multiplication, fractions',
+    focus: ['Compare and round whole numbers', 'Add and subtract using place value', 'Connect multiplication and division with arrays', 'Compare fractions with pictures and number lines'],
     outcome: 'Students practise explaining how they reached an answer.',
-    select: [1,2,3,4],
+    select: [3,4],
   },
   {
     id: 'grades-5-8',
@@ -40,6 +40,20 @@ const tracks = [
     ],
     outcome: 'Connect equations to graphs and real problems.',
     select: [9,10],
+  },
+  {
+    id: 'grades-11-12',
+    gradeSpan: 'Grades 11 and 12',
+    title: 'Senior high school math',
+    codes: 'Functions, trigonometry, calculus',
+    focus: [
+      'Sketch transformations of functions',
+      'Solve trigonometric equations',
+      'Model growth and decay with exponents and logarithms',
+      'Use derivatives to find rates of change',
+    ],
+    outcome: 'Students practise choosing a method and explaining why it works.',
+    select: [11,12],
   },
 ];
 

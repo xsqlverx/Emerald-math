@@ -40,8 +40,8 @@ export const Footer: React.FC<FooterProps> = ({ onBookClick }) => {
       </div>
 
       <div className="container footer-colophon">
-        <p>Grades 1–10 · Courtice & Calgary.</p>
-        <p>© {new Date().getFullYear()} Emerald Math.</p>
+        <p>Grades 3–12 · Courtice & Calgary.</p>
+        <p suppressHydrationWarning>© {new Date().getFullYear()} Emerald Math.</p>
       </div>
     </footer>
   );

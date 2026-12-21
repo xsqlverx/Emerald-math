@@ -28,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({
           <h1 data-entrance>Math is a sequence<br />of intelligent steps.</h1>
 
           <p className="lead hero__lead" data-entrance>
-            Math tutoring for Grades 1–10. Meet Joseph in Courtice or learn online from Courtice or Calgary.
+            Math tutoring for Grades 3–12. Meet Joseph in Courtice or learn online from Courtice or Calgary.
           </p>
 
           <div className="hero__actions" data-entrance>
